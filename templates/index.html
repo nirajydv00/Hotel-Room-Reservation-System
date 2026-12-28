@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Find a Room | Hotel Reservation{% endblock %}
+
+{% block content %}
+<section class="hotel-hero">
+  <div class="hero-copy">
+    <p class="eyebrow mb-2">A warmer way to travel</p>
+    <h1>Make room for a better stay.</h1>
+    <p class="lead mb-0">Thoughtful rooms, easy reservations, and the details taken care of.</p>
+  </div>
+</section>
+<section class="booking-panel" aria-labelledby="availability-heading">
+    <h2 class="h4 mb-1" id="availability-heading">Find your stay</h2>
+    <p class="muted-note mb-3">Search live availability and see the estimated total before you book.</p>
+    <form method="get" action="{{ url_for('guest.search_rooms') }}" class="row g-3 align-items-end" data-date-range>
+      <div class="col-md-4">
+        <label class="form-label" for="check_in_date">Check-in</label>
+        <input class="form-control" id="check_in_date" name="check_in_date" type="date" min="{{ today }}" required>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label" for="check_out_date">Check-out</label>
+        <input class="form-control" id="check_out_date" name="check_out_date" type="date" min="{{ today }}" required>
+      </div>
+      <div class="col-md-2">
+        <label class="form-label" for="num_guests">Guests</label>
+        <input class="form-control" id="num_guests" name="num_guests" type="number" min="1" max="20" value="1" required>
+      </div>
+      <div class="col-md-2"><button class="btn btn-primary w-100" type="submit">Search rooms</button></div>
+    </form>
+  </section>
+
+<section class="mb-5">
+  <div class="section-heading">
+    <p class="eyebrow">The Haven experience</p>
+    <h2 class="h2">A little more ease in every stay.</h2>
+  </div>
+  <div class="row g-3">
+    <div class="col-md-4"><article class="feature-card"><div class="feature-icon" aria-hidden="true">⌕</div><h3 class="h5">Live availability</h3><p class="text-muted mb-0">Search by your dates and guest count against current reservations.</p></article></div>
+    <div class="col-md-4"><article class="feature-card"><div class="feature-icon" aria-hidden="true">◇</div><h3 class="h5">Clear pricing</h3><p class="text-muted mb-0">See the room tariff and estimated stay total before confirming.</p></article></div>
+    <div class="col-md-4"><article class="feature-card"><div class="feature-icon" aria-hidden="true">♡</div><h3 class="h5">Your stay, in one place</h3><p class="text-muted mb-0">Guests can manage their profile, reservations, and payment history.</p></article></div>
+  </div>
+</section>
+{% endblock %}

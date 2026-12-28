@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Receptionist Dashboard | Hotel Reservation{% endblock %}
+
+{% block content %}
+<p class="eyebrow">Front desk</p>
+<h1 class="dashboard-title h2">Receptionist Dashboard</h1>
+<div class="stat-card mb-4">
+  <span class="stat-label">Rooms currently marked available</span>
+  <span class="stat-value d-block">{{ room_summary.available_rooms if room_summary else "Unavailable" }}</span>
+</div>
+
+<div class="row g-4">
+  <section class="col-lg-6">
+    <div class="card">
+      <div class="card-header">Today's arrivals</div>
+      <div class="table-responsive">
+        <table class="table table-striped align-middle mb-0">
+          <thead><tr><th>Guest</th><th>Room</th><th>Reservation</th><th>Action</th></tr></thead>
+          <tbody>
+            {% for reservation in arrivals %}
+              <tr>
+                <td>{{ reservation.guest_name }}</td><td>{{ reservation.room_number }}</td>
+                <td><a href="{{ url_for('receptionist.reservation_details', reservation_id=reservation.reservation_id) }}">#{{ reservation.reservation_id }}</a></td>
+                <td><form method="post" action="{{ url_for('receptionist.check_in', reservation_id=reservation.reservation_id) }}"><button class="btn btn-sm btn-primary" type="submit">Check in</button></form></td>
+              </tr>
+            {% else %}
+              <tr><td colspan="4">No arrivals scheduled for today.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+  <section class="col-lg-6">
+    <div class="card">
+      <div class="card-header">Today's departures</div>
+      <div class="table-responsive">
+        <table class="table table-striped align-middle mb-0">
+          <thead><tr><th>Guest</th><th>Room</th><th>Reservation</th><th>Action</th></tr></thead>
+          <tbody>
+            {% for reservation in departures %}
+              <tr>
+                <td>{{ reservation.guest_name }}</td><td>{{ reservation.room_number }}</td>
+                <td><a href="{{ url_for('receptionist.reservation_details', reservation_id=reservation.reservation_id) }}">#{{ reservation.reservation_id }}</a></td>
+                <td><form method="post" action="{{ url_for('receptionist.check_out', reservation_id=reservation.reservation_id) }}"><button class="btn btn-sm btn-outline-primary" type="submit">Check out</button></form></td>
+              </tr>
+            {% else %}
+              <tr><td colspan="4">No departures scheduled for today.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</div>
+<nav class="mt-4 d-flex flex-wrap gap-2" aria-label="Receptionist tools">
+  <a class="btn btn-outline-primary" href="{{ url_for('receptionist.search_guests') }}">Search guests</a>
+  <a class="btn btn-outline-primary" href="{{ url_for('receptionist.available_rooms') }}">Current room availability</a>
+  <a class="btn btn-outline-primary" href="{{ url_for('guest.search_rooms') }}">Search dates</a>
+</nav>
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard | Hotel Reservation{% endblock %}
+
+{% block content %}
+<p class="eyebrow">Management overview</p>
+<h1 class="dashboard-title h2">Admin Dashboard</h1>
+<div class="row g-3 mb-4">
+  <div class="col-md-4">
+    <div class="stat-card">
+      <h2 class="stat-label">Occupancy</h2>
+      {% if occupancy and occupancy.operational_count %}
+        <p class="stat-value">{{ occupancy.occupancy_percentage }}%</p>
+        <p class="muted-note mb-0">{{ occupancy.occupied_count }} occupied of {{ occupancy.operational_count }} operational rooms</p>
+      {% else %}
+        <p class="mb-0 mt-3">No operational rooms are configured.</p>
+      {% endif %}
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="stat-card">
+      <h2 class="stat-label">Completed payments received</h2>
+      <p class="stat-value">{{ revenue.total_revenue if revenue else "Unavailable" }}</p>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="stat-card">
+      <h2 class="stat-label">Room count</h2>
+      <p class="stat-value">{{ occupancy.room_count if occupancy else "Unavailable" }}</p>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <section class="col-lg-6">
+    <div class="card">
+      <div class="card-header">Category-wise completed revenue</div>
+      <div class="table-responsive">
+        <table class="table table-striped mb-0">
+          <thead><tr><th>Room category</th><th>Revenue</th></tr></thead>
+          <tbody>
+            {% for item in category_revenue or [] %}
+              <tr><td>{{ item.type_name }}</td><td>{{ item.category_revenue }}</td></tr>
+            {% else %}
+              <tr><td colspan="2">No room categories found.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+  <section class="col-lg-6">
+    <div class="card">
+      <div class="card-header">Reservation statistics</div>
+      <div class="table-responsive">
+        <table class="table table-striped mb-0">
+          <thead><tr><th>Status</th><th>Reservations</th></tr></thead>
+          <tbody>
+            {% for item in reservation_stats or [] %}
+              <tr><td>{{ item.booking_status }}</td><td>{{ item.reservation_count }}</td></tr>
+            {% else %}
+              <tr><td colspan="2">No reservations found.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</div>
+
+<nav class="mt-4 d-flex flex-wrap gap-2" aria-label="Admin tools">
+  <a class="btn btn-outline-primary" href="{{ url_for('admin.room_types') }}">Room categories</a>
+  <a class="btn btn-outline-primary" href="{{ url_for('admin.rooms') }}">Rooms</a>
+  <a class="btn btn-outline-primary" href="{{ url_for('admin.guests') }}">Guests</a>
+  <a class="btn btn-outline-primary" href="{{ url_for('admin.reservations') }}">Reservations</a>
+  <a class="btn btn-outline-primary" href="{{ url_for('admin.receptionists') }}">Receptionists</a>
+</nav>
+{% endblock %}

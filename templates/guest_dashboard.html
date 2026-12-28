@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Guest Dashboard | Hotel Reservation{% endblock %}
+
+{% block content %}
+<p class="eyebrow">Your Haven account</p>
+<h1 class="dashboard-title h2">Guest Dashboard</h1>
+<div class="row g-3 mb-4">
+  <div class="col-md-6"><div class="stat-card">
+    <h2 class="stat-label">Reservations</h2>
+    <p class="stat-value">{{ reservation_summary.reservation_count if reservation_summary else "Unavailable" }}</p>
+    <p class="muted-note mb-0">Booked total: {{ reservation_summary.booked_total if reservation_summary else "Unavailable" }}</p>
+  </div></div>
+  <div class="col-md-6"><div class="stat-card">
+    <h2 class="stat-label">Completed payments</h2>
+    <p class="stat-value">{{ payment_summary.payment_count if payment_summary else "Unavailable" }}</p>
+    <p class="muted-note mb-0">Amount paid: {{ payment_summary.completed_payments if payment_summary else "Unavailable" }}</p>
+  </div></div>
+</div>
+<div class="card">
+  <div class="card-header">Recent reservations</div>
+  <div class="table-responsive">
+    <table class="table table-striped mb-0">
+      <thead><tr><th>Reservation</th><th>Room</th><th>Category</th><th>Dates</th><th>Total</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for reservation in reservations or [] %}
+          <tr><td>#{{ reservation.reservation_id }}</td><td>{{ reservation.room_number }}</td><td>{{ reservation.type_name }}</td><td>{{ reservation.check_in_date }} – {{ reservation.check_out_date }}</td><td>{{ reservation.total_amount }}</td><td>{{ reservation.booking_status }}</td></tr>
+        {% else %}
+          <tr><td colspan="6">No reservations found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+<nav class="mt-4 d-flex flex-wrap gap-2" aria-label="Guest tools">
+  <a class="btn btn-primary" href="{{ url_for('guest.search_rooms') }}">Search and book a room</a>
+  <a class="btn btn-outline-primary" href="{{ url_for('guest.profile') }}">Update profile</a>
+  <a class="btn btn-outline-primary" href="{{ url_for('guest.reservations') }}">Booking history</a>
+  <a class="btn btn-outline-primary" href="{{ url_for('guest.payments') }}">Payment history</a>
+</nav>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Guest Profile | Hotel Reservation{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div class="card-body">
+    <h1 class="h3 mb-3">Update Profile</h1>
+    <form method="post" class="row g-3">
+      <div class="col-md-6"><label class="form-label" for="full_name">Full name</label><input class="form-control" id="full_name" name="full_name" maxlength="120" value="{{ profile.full_name }}" required></div>
+      <div class="col-md-6"><label class="form-label" for="email">Email</label><input class="form-control" id="email" name="email" type="email" maxlength="254" value="{{ profile.email }}" required></div>
+      <div class="col-md-6"><label class="form-label" for="phone">Phone</label><input class="form-control" id="phone" name="phone" maxlength="20" value="{{ profile.phone }}" required></div>
+      <div class="col-md-6"><label class="form-label" for="city">City</label><input class="form-control" id="city" name="city" maxlength="100" value="{{ profile.city }}" required></div>
+      <div class="col-md-4"><label class="form-label" for="age">Age</label><input class="form-control" id="age" name="age" type="number" min="0" max="120" value="{{ profile.age }}" required></div>
+      <div class="col-md-8"><label class="form-label" for="nationality">Nationality</label><input class="form-control" id="nationality" name="nationality" maxlength="80" value="{{ profile.nationality }}" required></div>
+      <div class="col-12"><label class="form-label" for="address">Address</label><textarea class="form-control" id="address" name="address" maxlength="500" rows="2" required>{{ profile.address }}</textarea></div>
+      <div class="col-12"><button class="btn btn-primary" type="submit">Save profile</button></div>
+    </form>
+  </div>
+</div>
+{% endblock %}

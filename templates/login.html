@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Sign in | Hotel Reservation{% endblock %}
+
+{% block content %}
+<div class="auth-wrap card auth-card">
+  <div class="row g-0">
+    <aside class="col-lg-5 auth-aside d-flex flex-column justify-content-between">
+      <div>
+        <p class="eyebrow">Welcome back</p>
+        <h2 class="display-6 mt-3">Your next stay is closer than you think.</h2>
+      </div>
+      <p class="mb-0 text-white-50">Sign in to manage your reservations and account.</p>
+    </aside>
+    <div class="col-lg-7">
+      <div class="card-body p-4 p-lg-5">
+        <h1 class="h3 mb-2">Sign in</h1>
+        <p class="text-muted mb-4">Use your hotel account to continue.</p>
+        <form method="post" action="{{ url_for('auth.login') }}" data-submit-lock>
+          <div class="mb-3">
+            <label class="form-label" for="email">Email address</label>
+            <input class="form-control" id="email" name="email" type="email" maxlength="254" required autocomplete="username">
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="password">Password</label>
+            <input class="form-control" id="password" name="password" type="password" required autocomplete="current-password">
+          </div>
+          <button class="btn btn-primary w-100" type="submit">Sign in</button>
+        </form>
+        <p class="mt-4 mb-0">New guest? <a href="{{ url_for('auth.register') }}">Create an account</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

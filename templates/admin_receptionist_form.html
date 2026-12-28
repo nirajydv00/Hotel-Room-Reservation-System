@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Receptionist | Hotel Reservation{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div class="card-body">
+    <h1 class="h3 mb-3">Edit Receptionist</h1>
+    <form method="post" class="row g-3">
+      <div class="col-md-6"><label class="form-label" for="full_name">Full name</label><input class="form-control" id="full_name" name="full_name" maxlength="120" value="{{ account.full_name }}" required></div>
+      <div class="col-md-6"><label class="form-label" for="email">Email</label><input class="form-control" id="email" name="email" type="email" maxlength="254" value="{{ account.email }}" required></div>
+      <div class="col-md-6"><label class="form-label" for="phone">Phone</label><input class="form-control" id="phone" name="phone" maxlength="20" value="{{ account.phone }}" required></div>
+      <div class="col-md-6"><label class="form-label" for="city">City</label><input class="form-control" id="city" name="city" maxlength="100" value="{{ account.city }}" required></div>
+      <div class="col-12"><label class="form-label" for="password">New password (leave blank to keep current)</label><input class="form-control" id="password" name="password" type="password" minlength="8" maxlength="128" autocomplete="new-password"></div>
+      <div class="col-12"><button class="btn btn-primary" type="submit">Save changes</button> <a class="btn btn-outline-secondary" href="{{ url_for('admin.receptionists') }}">Cancel</a></div>
+    </form>
+  </div>
+</div>
+{% endblock %}

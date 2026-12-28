@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Current Room Availability | Hotel Reservation{% endblock %}
+
+{% block content %}
+<p class="eyebrow">Front desk</p>
+<h1 class="dashboard-title h2">Rooms Marked Available</h1>
+<div class="card">
+  <div class="table-responsive">
+    <table class="table table-striped mb-0">
+      <thead><tr><th>Room</th><th>Category</th><th>Capacity</th><th>Floor</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for room in rooms %}
+          <tr><td>{{ room.room_number }}</td><td>{{ room.type_name }}</td><td>{{ room.max_occupancy }}</td><td>{{ room.floor_number }}</td><td>{{ room.status }}</td></tr>
+        {% else %}
+          <tr><td colspan="5">No rooms are currently marked available.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+<p class="muted-note mt-3">For stay-date availability, use <a href="{{ url_for('guest.search_rooms') }}">Search dates</a>.</p>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Receptionists | Hotel Reservation{% endblock %}
+
+{% block content %}
+<h1 class="h2 mb-4">Manage Receptionist Accounts</h1>
+<div class="card mb-4">
+  <div class="card-header">Create receptionist</div>
+  <div class="card-body">
+    <form method="post" action="{{ url_for('admin.receptionists') }}" class="row g-3">
+      <div class="col-md-6"><label class="form-label" for="full_name">Full name</label><input class="form-control" id="full_name" name="full_name" maxlength="120" required></div>
+      <div class="col-md-6"><label class="form-label" for="email">Email</label><input class="form-control" id="email" name="email" type="email" maxlength="254" required></div>
+      <div class="col-md-4"><label class="form-label" for="phone">Phone</label><input class="form-control" id="phone" name="phone" maxlength="20" required></div>
+      <div class="col-md-4"><label class="form-label" for="city">City</label><input class="form-control" id="city" name="city" maxlength="100" required></div>
+      <div class="col-md-4"><label class="form-label" for="password">Temporary password</label><input class="form-control" id="password" name="password" type="password" minlength="8" maxlength="128" required></div>
+      <div class="col-12"><button class="btn btn-primary" type="submit">Create account</button></div>
+    </form>
+  </div>
+</div>
+<div class="card">
+  <div class="table-responsive">
+    <table class="table table-striped align-middle mb-0">
+      <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>City</th><th>Created</th><th>Actions</th></tr></thead>
+      <tbody>
+        {% for account in receptionists %}
+          <tr>
+            <td>{{ account.full_name }}</td><td>{{ account.email }}</td><td>{{ account.phone }}</td><td>{{ account.city }}</td><td>{{ account.created_at }}</td>
+            <td class="text-nowrap">
+              <a class="btn btn-sm btn-outline-primary" href="{{ url_for('admin.edit_receptionist', user_id=account.user_id) }}">Edit</a>
+              <form class="d-inline" method="post" data-confirm="Delete this receptionist account? Accounts linked to payments cannot be deleted." action="{{ url_for('admin.delete_receptionist', user_id=account.user_id) }}"><button class="btn btn-sm btn-outline-danger" type="submit">Delete</button></form>
+            </td>
+          </tr>
+        {% else %}
+          <tr><td colspan="6">No receptionist accounts found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

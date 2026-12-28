@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Rooms | Hotel Reservation{% endblock %}
+
+{% block content %}
+<h1 class="h2 mb-4">Manage Rooms</h1>
+<div class="card mb-4">
+  <div class="card-header">Add a room</div>
+  <div class="card-body">
+    <form method="post" action="{{ url_for('admin.rooms') }}" class="row g-3">
+      <div class="col-md-3"><label class="form-label" for="room_number">Room number</label><input class="form-control" id="room_number" name="room_number" maxlength="10" required></div>
+      <div class="col-md-3">
+        <label class="form-label" for="type_id">Category</label>
+        <select class="form-select" id="type_id" name="type_id" required>
+          <option value="">Choose category</option>
+          {% for category in categories %}<option value="{{ category.type_id }}">{{ category.type_name }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="col-md-2"><label class="form-label" for="floor_number">Floor</label><input class="form-control" id="floor_number" name="floor_number" type="number" min="0" max="200" required></div>
+      <div class="col-md-2">
+        <label class="form-label" for="status">Status</label>
+        <select class="form-select" id="status" name="status">
+          {% for status in room_statuses %}<option value="{{ status }}">{{ status }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="col-md-2 d-flex align-items-end"><button class="btn btn-primary w-100" type="submit">Add room</button></div>
+    </form>
+  </div>
+</div>
+<div class="card">
+  <div class="table-responsive">
+    <table class="table table-striped align-middle mb-0">
+      <thead><tr><th>Room</th><th>Category</th><th>Floor</th><th>Status</th><th>Last updated</th><th>Actions</th></tr></thead>
+      <tbody>
+        {% for room in rooms %}
+          <tr>
+            <td>{{ room.room_number }}</td><td>{{ room.type_name }}</td><td>{{ room.floor_number }}</td><td>{{ room.status }}</td><td>{{ room.last_updated }}</td>
+            <td class="text-nowrap">
+              <a class="btn btn-sm btn-outline-primary" href="{{ url_for('admin.edit_room', room_id=room.room_id) }}">Edit</a>
+              <form class="d-inline" method="post" data-confirm="Delete this room? Rooms with reservation history cannot be deleted." action="{{ url_for('admin.delete_room', room_id=room.room_id) }}"><button class="btn btn-sm btn-outline-danger" type="submit">Delete</button></form>
+            </td>
+          </tr>
+        {% else %}
+          <tr><td colspan="6">No rooms are configured.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

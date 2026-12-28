@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Room | Hotel Reservation{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div class="card-body">
+    <h1 class="h3 mb-3">Edit Room {{ room.room_number }}</h1>
+    <form method="post" class="row g-3">
+      <div class="col-md-3"><label class="form-label" for="room_number">Room number</label><input class="form-control" id="room_number" name="room_number" maxlength="10" value="{{ room.room_number }}" required></div>
+      <div class="col-md-3">
+        <label class="form-label" for="type_id">Category</label>
+        <select class="form-select" id="type_id" name="type_id" required>
+          {% for category in categories %}<option value="{{ category.type_id }}" {% if room.type_id == category.type_id %}selected{% endif %}>{{ category.type_name }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="col-md-3"><label class="form-label" for="floor_number">Floor</label><input class="form-control" id="floor_number" name="floor_number" type="number" min="0" max="200" value="{{ room.floor_number }}" required></div>
+      <div class="col-md-3">
+        <label class="form-label" for="status">Status</label>
+        <select class="form-select" id="status" name="status">
+          {% for status in room_statuses %}<option value="{{ status }}" {% if room.status == status %}selected{% endif %}>{{ status }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="col-12"><button class="btn btn-primary" type="submit">Save changes</button> <a class="btn btn-outline-secondary" href="{{ url_for('admin.rooms') }}">Cancel</a></div>
+    </form>
+  </div>
+</div>
+{% endblock %}

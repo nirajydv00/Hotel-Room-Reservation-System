@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Guest Search | Hotel Reservation{% endblock %}
+
+{% block content %}
+<h1 class="h2 mb-4">Search Guest Information</h1>
+<form method="get" class="row g-2 mb-4">
+  <div class="col-sm-9"><label class="visually-hidden" for="q">Name, email, phone, or ID number</label><input class="form-control" id="q" name="q" maxlength="100" value="{{ search_term }}" placeholder="Name, email, phone, or ID number"></div>
+  <div class="col-sm-3"><button class="btn btn-primary w-100" type="submit">Search</button></div>
+</form>
+<div class="card">
+  <div class="table-responsive">
+    <table class="table table-striped align-middle mb-0">
+      <thead><tr><th>Guest</th><th>Email</th><th>Phone</th><th>ID proof</th><th>Nationality</th><th>Loyalty</th></tr></thead>
+      <tbody>
+        {% for guest in guests %}
+          <tr><td>{{ guest.full_name }}</td><td>{{ guest.email }}</td><td>{{ guest.phone }}</td><td>{{ guest.id_proof_type }} · {{ guest.id_proof_number }}</td><td>{{ guest.nationality }}</td><td>{{ guest.loyalty_tier }}</td></tr>
+        {% else %}
+          <tr><td colspan="6">{% if search_term %}No matching guests found.{% else %}Enter a search term to find a guest.{% endif %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

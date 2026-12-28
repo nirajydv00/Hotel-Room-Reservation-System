@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Guests | Hotel Reservation{% endblock %}
+
+{% block content %}
+<h1 class="h2 mb-4">Guests</h1>
+<div class="card">
+  <div class="table-responsive">
+    <table class="table table-striped align-middle mb-0">
+      <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>City</th><th>Age</th><th>Nationality</th><th>ID proof</th><th>Loyalty</th></tr></thead>
+      <tbody>
+        {% for guest in guests %}
+          <tr>
+            <td>{{ guest.full_name }}</td><td>{{ guest.email }}</td><td>{{ guest.phone }}</td><td>{{ guest.city }}</td><td>{{ guest.age }}</td><td>{{ guest.nationality }}</td><td>{{ guest.id_proof_type }} · {{ guest.id_proof_number }}</td><td>{{ guest.loyalty_tier }}</td>
+          </tr>
+        {% else %}
+          <tr><td colspan="8">No guests are registered.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

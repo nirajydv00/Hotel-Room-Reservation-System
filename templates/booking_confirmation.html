@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Booking Confirmed | Hotel Reservation{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card confirmation-card">
+      <div class="card-body p-4 p-lg-5">
+        <p class="eyebrow">All set</p>
+        <h1 class="display-6">Reservation confirmed</h1>
+        <p class="muted-note">Your reservation has been saved. Keep this confirmation number for your records.</p>
+        <dl class="row mt-4">
+          <dt class="col-sm-4">Reservation number</dt><dd class="col-sm-8">#{{ reservation.reservation_id }}</dd>
+          <dt class="col-sm-4">Room</dt><dd class="col-sm-8">{{ reservation.room_number }} · {{ reservation.type_name }}</dd>
+          <dt class="col-sm-4">Check-in</dt><dd class="col-sm-8">{{ reservation.check_in_date }}</dd>
+          <dt class="col-sm-4">Check-out</dt><dd class="col-sm-8">{{ reservation.check_out_date }}</dd>
+          <dt class="col-sm-4">Guests</dt><dd class="col-sm-8">{{ reservation.num_guests }}</dd>
+          <dt class="col-sm-4">Total</dt><dd class="col-sm-8">{{ reservation.total_amount }}</dd>
+        </dl>
+        <a class="btn btn-primary" href="{{ url_for('guest.reservations') }}">View booking history</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

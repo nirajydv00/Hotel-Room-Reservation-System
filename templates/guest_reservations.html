@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Booking History | Hotel Reservation{% endblock %}
+
+{% block content %}
+<h1 class="h2 mb-4">Booking History</h1>
+<div class="card">
+  <div class="table-responsive">
+    <table class="table table-striped mb-0">
+      <thead><tr><th>Reservation</th><th>Room</th><th>Category</th><th>Stay</th><th>Guests</th><th>Total</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for reservation in reservations %}
+          <tr>
+            <td>#{{ reservation.reservation_id }}</td><td>{{ reservation.room_number }}</td><td>{{ reservation.type_name }}</td>
+            <td>{{ reservation.check_in_date }} – {{ reservation.check_out_date }}</td><td>{{ reservation.num_guests }}</td><td>{{ reservation.total_amount }}</td>
+            <td>
+              {{ reservation.booking_status }}
+              {% if reservation.booking_status in ("Pending", "Confirmed") %}
+                <form class="mt-2" method="post" data-confirm="Cancel this upcoming reservation?" action="{{ url_for('guest.cancel_reservation', reservation_id=reservation.reservation_id) }}">
+                  <button class="btn btn-sm btn-outline-danger" type="submit">Cancel</button>
+                </form>
+              {% endif %}
+            </td>
+          </tr>
+        {% else %}
+          <tr><td colspan="7">No reservations found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

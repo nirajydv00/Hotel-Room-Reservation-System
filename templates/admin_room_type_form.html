@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Room Category | Hotel Reservation{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div class="card-body">
+    <h1 class="h3 mb-3">Edit {{ category.type_name }}</h1>
+    <form method="post" class="row g-3">
+      <div class="col-md-6"><label class="form-label" for="type_name">Name</label><input class="form-control" id="type_name" name="type_name" maxlength="80" value="{{ category.type_name }}" required></div>
+      <div class="col-md-3"><label class="form-label" for="base_tariff">Nightly tariff</label><input class="form-control" id="base_tariff" name="base_tariff" type="number" min="0.01" step="0.01" value="{{ category.base_tariff }}" required></div>
+      <div class="col-md-3"><label class="form-label" for="max_occupancy">Maximum occupancy</label><input class="form-control" id="max_occupancy" name="max_occupancy" type="number" min="1" max="20" value="{{ category.max_occupancy }}" required></div>
+      <div class="col-md-6"><label class="form-label" for="description">Description</label><textarea class="form-control" id="description" name="description" maxlength="1000" rows="3" required>{{ category.description }}</textarea></div>
+      <div class="col-md-6"><label class="form-label" for="amenities">Amenities</label><textarea class="form-control" id="amenities" name="amenities" maxlength="1000" rows="3" required>{{ category.amenities }}</textarea></div>
+      <div class="col-12"><button class="btn btn-primary" type="submit">Save changes</button> <a class="btn btn-outline-secondary" href="{{ url_for('admin.room_types') }}">Cancel</a></div>
+    </form>
+  </div>
+</div>
+{% endblock %}

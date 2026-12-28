@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Reservations | Hotel Reservation{% endblock %}
+
+{% block content %}
+<h1 class="h2 mb-4">All Reservations</h1>
+<div class="card">
+  <div class="table-responsive">
+    <table class="table table-striped align-middle mb-0">
+      <thead><tr><th>ID</th><th>Guest</th><th>Room</th><th>Category</th><th>Dates</th><th>Guests</th><th>Total</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for reservation in reservations %}
+          <tr>
+            <td>{{ reservation.reservation_id }}</td><td>{{ reservation.guest_name }}</td><td>{{ reservation.room_number }}</td><td>{{ reservation.type_name }}</td>
+            <td>{{ reservation.check_in_date }} – {{ reservation.check_out_date }}</td><td>{{ reservation.num_guests }}</td><td>{{ reservation.total_amount }}</td><td>{{ reservation.booking_status }}</td>
+          </tr>
+        {% else %}
+          <tr><td colspan="8">No reservations are available.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
